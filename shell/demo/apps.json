@@ -1,0 +1,7 @@
+{
+  "apps": [
+    { "title": "Hej", "description": "En demoapp som körs inuti skalet.", "path": "/hello", "manifest": "/apps/hello/manifest.json" },
+    { "title": "Trasig app", "description": "Visar vad som händer när en app ligger nere.", "path": "/broken", "manifest": "/apps/missing/manifest.json" },
+    { "title": "Länkad app", "description": "En vanlig länk till en annan webbplats.", "url": "https://example.com/" }
+  ]
+}

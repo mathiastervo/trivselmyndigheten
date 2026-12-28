@@ -1,0 +1,5 @@
+{
+  "apps": [
+    { "title": "Intervalltimer", "description": "Bygg ett pass av intervallblock och viloblock och kör det med nedräkning och ljudsignaler.", "icon": "http://localhost:4001/favicon.svg", "path": "/timer", "manifest": "http://localhost:4001/manifest.json" }
+  ]
+}
