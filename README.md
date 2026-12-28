@@ -2,6 +2,18 @@
 
 A small micro frontend setup: a shell that loads independent apps as web components. No dependencies and no build step. The interface is in Swedish; code and docs are in English.
 
+Live at [trivselmyndigheten.se](https://trivselmyndigheten.se).
+
+## How it works
+![The browser gets the shell from trivselmyndigheten.se. The shell then loads the timer's manifest and script from intervall-timer.trivselmyndigheten.se and shows the timer inside its own page.](docs/architecture.svg)
+
+1. The browser gets the shell, and `apps.json` with the list of apps.
+2. When you open an app, the shell reads the app's `manifest.json`, which names its script.
+3. The shell loads the script and adds the app to the page as a web component.
+
+Each app has its own address and also works there without the shell. It can be deployed without touching the shell or the other apps.
+
+## Run it locally
 ```sh
 npm run dev  # shell on http://localhost:4000, interval timer on http://localhost:4001
 npm test
