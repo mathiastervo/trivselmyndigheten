@@ -1,0 +1,26 @@
+# Infrastructure: instructions for AI assistants
+
+Kiro manages this folder. Claude Code works on `../shell` and `../apps`, and leaves requests here under "Open tasks". Kiro: delete a task when it is done.
+
+## Rules
+- The site is static files only: S3 and CloudFront, no servers.
+- Do not turn on access logs, analytics, WAF logging or cookies. The owner wants to keep GDPR work to a minimum.
+- Show the owner `cdk diff` and get a yes before deploying.
+- Never deploy `shell/demo`, `shell/local` or `tools`. Only the `public` folders are deployed.
+- The repo is public. Never commit AWS account IDs or `cdk.context.json`, which is in `.gitignore`. CDK recreates it when needed.
+
+## Open tasks
+None from Claude Code.
+
+## Planned by Kiro (not started)
+- Rename `IntervalTimerDns` to a name that fits a zone shared by the shell and the timer. A CloudFormation stack cannot be renamed, and a new stack would get a new hosted zone with new nameservers. Keep the zone by marking it `RETAIN`, deleting the old stack and using `cdk import` in the new one. Needs its own `cdk diff` and a yes.
+- Decide at the same time whether `IntervalTimerCert` and `IntervalTimerSite` should be renamed. The hostname `intervall-timer.trivselmyndigheten.se` must not change, because saved workouts are tied to it.
+
+## Where things are
+| Stack | Region | What it is |
+|---|---|---|
+| `IntervalTimerDns` | eu-north-1 | The hosted zone for `trivselmyndigheten.se` |
+| `IntervalTimerCert` | us-east-1 | Certificate for `intervall-timer.trivselmyndigheten.se` |
+| `IntervalTimerSite` | eu-north-1 | The timer, deploys `apps/interval-timer/public`. CORS for `https://trivselmyndigheten.se` |
+| `ShellCert` | us-east-1 | Certificate for `trivselmyndigheten.se` |
+| `ShellSite` | eu-north-1 | The shell, deploys `shell/public`. Paths without a file extension return `index.html` |

@@ -1,0 +1,9 @@
+{
+  "app": "npx ts-node --prefer-ts-exts bin/app.ts",
+  "watch": { "include": ["**"], "exclude": ["node_modules", "dist", "cdk.out"] },
+  "context": {
+    "zoneName": "trivselmyndigheten.se",
+    "domainName": "intervall-timer.trivselmyndigheten.se",
+    "customDomain": "true"
+  }
+}
