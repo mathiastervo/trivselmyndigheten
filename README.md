@@ -2,6 +2,11 @@
 
 A small micro frontend setup: a shell that loads independent apps as web components. No dependencies and no build step. The interface is in Swedish; code and docs are in English.
 
+**AI-driven development**
+- **Ideas and direction:** Mathias Tervo
+- **Code and apps:** Claude Code
+- **AWS and infra:** Kiro
+
 Live at [trivselmyndigheten.se](https://trivselmyndigheten.se).
 
 ## How it works
