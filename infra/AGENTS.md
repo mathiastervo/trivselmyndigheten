@@ -4,7 +4,7 @@ Kiro manages this folder. Claude Code works on `../shell` and `../apps`, and lea
 
 ## Rules
 - The site is static files only: S3 and CloudFront, no servers.
-- Do not turn on access logs, analytics, WAF logging or cookies. The owner wants to keep GDPR work to a minimum.
+- Privacy by design: we do not collect or store any visitor data, so there is none to protect, hand out or delete. Keep it that way: no access logs, analytics, WAF logging, cookies or accounts. Ask the owner before adding anything that would collect visitor data.
 - Show the owner `cdk diff` and get a yes before deploying.
 - Never deploy `shell/demo`, `shell/local` or `tools`. Only the `public` folders are deployed.
 - The repo is public. Never commit AWS account IDs or `cdk.context.json`, which is in `.gitignore`. CDK recreates it when needed.
