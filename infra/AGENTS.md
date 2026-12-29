@@ -12,7 +12,6 @@ Kiro manages this folder. Claude Code works on `../shell` and `../apps`, and lea
 ## Open tasks
 None from Claude Code.
 
-Waiting on Claude Code: `https://aziz.trivselmyndigheten.se/` is live. When `shell/public/apps.json` points to it and the temporary copy in `shell/public/apps/aziz` is gone, `ShellSite` needs one more deploy (show the owner `cdk diff` first).
 
 ## Planned by Kiro (not started)
 - Rename `IntervalTimerDns` to a name that fits a zone shared by the shell and the timer. A CloudFormation stack cannot be renamed, and a new stack would get a new hosted zone with new nameservers. Keep the zone by marking it `RETAIN`, deleting the old stack and using `cdk import` in the new one. Needs its own `cdk diff` and a yes.
