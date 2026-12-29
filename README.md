@@ -16,7 +16,7 @@ Live at [trivselmyndigheten.se](https://trivselmyndigheten.se).
 2. When you open an app, the shell reads the app's `manifest.json`, which names its script.
 3. The shell loads the script and adds the app to the page as a web component.
 
-Each app has its own address and also works there without the shell. It can be deployed without touching the shell or the other apps.
+The timer has its own address and also works there without the shell. It can be deployed without touching the shell or the other apps. Small apps can instead live in the shell's own folder, like the tally counter.
 
 ## Run it locally
 ```sh
@@ -28,6 +28,7 @@ npm test
 |---|---|
 | `shell/` | Start page for `trivselmyndigheten.se`. Its README describes how to add an app |
 | `apps/interval-timer/` | The timer. Works on its own and inside the shell |
+| `shell/public/apps/aziz/` | Tally counter. Runs only inside the shell and is deployed with it |
 | `infra/` | AWS CDK, managed by Kiro. See `infra/AGENTS.md` |
 | `branding/` | Logo and icons for the shell |
 | `tools/` | Local servers |

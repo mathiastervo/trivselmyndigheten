@@ -1,5 +1,6 @@
 {
   "apps": [
-    { "title": "Intervalltimer", "description": "Bygg ett pass av intervallblock och viloblock och kör det med nedräkning och ljudsignaler.", "icon": "https://intervall-timer.trivselmyndigheten.se/favicon.svg", "path": "/timer", "manifest": "https://intervall-timer.trivselmyndigheten.se/manifest.json" }
+    { "title": "Intervalltimer", "description": "Bygg ett pass av intervallblock och viloblock och kör det med nedräkning och ljudsignaler.", "icon": "https://intervall-timer.trivselmyndigheten.se/favicon.svg", "path": "/timer", "manifest": "https://intervall-timer.trivselmyndigheten.se/manifest.json" },
+    { "title": "Aziz, ljus!", "description": "Mycket bättre, tack Aziz", "icon": "/apps/aziz/icon.svg", "path": "/aziz", "manifest": "/apps/aziz/manifest.json" }
   ]
 }
