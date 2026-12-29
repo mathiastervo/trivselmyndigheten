@@ -13,6 +13,7 @@ before(async () => {
     ['plain', [dir('shell/public')]],
     ['demo', [dir('shell/demo'), dir('shell/public')]],
     ['timer', [dir('apps/interval-timer/public')]],
+    ['aziz', [dir('apps/aziz/public')]],
   ]) {
     servers[name] = createStaticServer(...roots);
     await new Promise((done) => servers[name].listen(0, '127.0.0.1', done));
@@ -39,9 +40,9 @@ test('demo apps are only served in demo mode', async () => {
   assert.equal((await get('demo', '/apps/hello/manifest.json')).status, 200);
   assert.equal((await get('plain', '/apps/hello/manifest.json')).status, 404);
 });
-test('the timer can be loaded from another origin', async () => {
-  const { script } = await (await get('timer', '/manifest.json')).json();
-  const res = await get('timer', `/${script}`);
+for (const name of ['timer', 'aziz']) test(`${name} can be loaded from another origin`, async () => {
+  const { script } = await (await get(name, '/manifest.json')).json();
+  const res = await get(name, `/${script}`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /javascript/);
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
