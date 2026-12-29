@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#1a1d10">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#1a1d10">
 <title id="t">Trivselmyndigheten micro frontend setup</title>
-<desc id="d">The browser opens trivselmyndigheten.se/timer. It gets the shell from one CloudFront distribution and S3 bucket. The shell then gets the timer's manifest and script from the timer's own distribution and bucket, and shows the timer as a web component. New apps get their own address in the same way.</desc>
+<desc id="d">The browser opens trivselmyndigheten.se/timer. It gets the shell from one CloudFront distribution and S3 bucket. The shell then gets the timer's manifest and script from the timer's own distribution and bucket, and shows the timer as a web component. Aziz, ljus! is loaded in the same way from its own address when you open /aziz. New apps get their own address in the same way.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f5e1c"/></marker>
 <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8268"/></marker>
 </defs>
-<rect width="1200" height="700" rx="20" fill="#eff1e3"/>
+<rect width="1200" height="860" rx="20" fill="#eff1e3"/>
 
 <g font-size="24" font-weight="700"><text x="40" y="62">In the browser</text><text x="710" y="62">On AWS</text></g>
 
 <!-- Browser -->
-<rect x="40" y="86" width="430" height="514" rx="14" fill="#fff" stroke="#7d8268" stroke-width="2"/>
+<rect x="40" y="86" width="430" height="548" rx="14" fill="#fff" stroke="#7d8268" stroke-width="2"/>
 <g fill="#b9bea5"><circle cx="66" cy="112" r="6"/><circle cx="86" cy="112" r="6"/><circle cx="106" cy="112" r="6"/></g>
 <text x="130" y="119">trivselmyndigheten.se/timer</text>
 <rect x="41" y="138" width="428" height="64" fill="#4f5e1c"/>
@@ -18,11 +18,11 @@
 <text x="182" y="178" font-size="22" font-weight="700" fill="#fff">Trivselmyndigheten</text>
 <text x="60" y="244" font-size="22" font-weight="700">Shell</text>
 <text x="60" y="272" fill="#575c45">Lists the apps and loads the one you open</text>
-<rect x="60" y="340" width="390" height="236" rx="12" fill="#4f5e1c"/>
+<rect x="60" y="340" width="390" height="270" rx="12" fill="#4f5e1c"/>
 <text x="82" y="378" font-size="22" font-weight="700" fill="#fff">&lt;interval-timer&gt;</text>
 <text x="82" y="406" fill="#fff">Web component with its own styles</text>
-<text x="80" y="492" font-size="82" font-weight="800" fill="#fff">3:10</text>
-<g fill="#fff"><rect x="82" y="520" width="346" height="30" rx="3" fill-opacity=".35"/><rect x="82" y="520" width="40" height="30" rx="3"/><rect x="158" y="520" width="40" height="30"/><rect x="235" y="520" width="40" height="30"/><rect x="311" y="520" width="40" height="30"/><rect x="388" y="520" width="40" height="30" rx="3"/></g>
+<text x="80" y="510" font-size="82" font-weight="800" fill="#fff">3:10</text>
+<g fill="#fff"><rect x="82" y="544" width="346" height="30" rx="3" fill-opacity=".35"/><rect x="82" y="544" width="40" height="30" rx="3"/><rect x="158" y="544" width="40" height="30"/><rect x="235" y="544" width="40" height="30"/><rect x="311" y="544" width="40" height="30"/><rect x="388" y="544" width="40" height="30" rx="3"/></g>
 
 <!-- Shell hosting -->
 <rect x="710" y="86" width="450" height="156" rx="14" fill="#fff" stroke="#7d8268" stroke-width="2"/>
@@ -38,15 +38,24 @@
 <path d="M890 378H860" stroke="#7d8268" stroke-width="3" marker-end="url(#g)"/>
 <rect x="892" y="342" width="248" height="72" rx="8" fill="#e4e8d2"/><text x="908" y="373">S3 bucket</text><text x="908" y="399" font-size="18" fill="#575c45">apps/interval-timer/public</text>
 
+<!-- Aziz hosting -->
+<rect x="710" y="478" width="450" height="156" rx="14" fill="#fff" stroke="#7d8268" stroke-width="2"/>
+<text x="730" y="514" font-weight="700">aziz.trivselmyndigheten.se</text>
+<rect x="730" y="538" width="126" height="72" rx="8" fill="#e4e8d2"/><text x="793" y="581" text-anchor="middle">CloudFront</text>
+<path d="M890 574H860" stroke="#7d8268" stroke-width="3" marker-end="url(#g)"/>
+<rect x="892" y="538" width="248" height="72" rx="8" fill="#e4e8d2"/><text x="908" y="569">S3 bucket</text><text x="908" y="595" font-size="18" fill="#575c45">apps/aziz/public</text>
+
 <!-- Next app -->
-<rect x="710" y="478" width="450" height="122" rx="14" fill="none" stroke="#7d8268" stroke-width="2" stroke-dasharray="8 7"/>
-<text x="730" y="526" font-weight="700">Next app</text>
-<text x="730" y="558" fill="#575c45">Its own address, bucket and deploys</text>
+<rect x="710" y="674" width="450" height="96" rx="14" fill="none" stroke="#7d8268" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="730" y="714" font-weight="700">Next app</text>
+<text x="730" y="746" fill="#575c45">Its own address, bucket and deploys</text>
 
 <!-- Files sent to the browser -->
 <g stroke="#4f5e1c" stroke-width="4" marker-end="url(#a)"><path d="M708 170H474"/><path d="M708 310H474"/><path d="M708 402H454"/></g>
 <g font-weight="700" fill="#fff" text-anchor="middle"><g fill="#4f5e1c"><circle cx="502" cy="143" r="15"/><circle cx="502" cy="283" r="15"/><circle cx="502" cy="375" r="15"/></g><text x="502" y="150">1</text><text x="502" y="290">2</text><text x="502" y="382">3</text></g>
 <text x="526" y="150">page, apps.json</text><text x="526" y="290">manifest.json</text><text x="526" y="382">interval-timer.js</text>
+<path d="M708 556H474" stroke="#7d8268" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#g)"/>
+<text x="591" y="536" text-anchor="middle" fill="#575c45">same way, at /aziz</text>
 
-<text x="600" y="655" text-anchor="middle" fill="#575c45">Static files only. Route 53 handles DNS, and ACM provides the certificates.</text>
+<text x="600" y="820" text-anchor="middle" fill="#575c45">Static files only. Route 53 handles DNS, and ACM provides the certificates.</text>
 </svg>
