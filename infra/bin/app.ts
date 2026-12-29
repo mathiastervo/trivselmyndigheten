@@ -1,8 +1,16 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import * as cdk from 'aws-cdk-lib';
+import * as acm from 'aws-cdk-lib/aws-certificatemanager';
 import { CertificateStack } from '../lib/certificate-stack';
 import { DnsStack } from '../lib/dns-stack';
 import { ShellStack } from '../lib/shell-stack';
 import { SiteStack } from '../lib/site-stack';
+
+// Environment-specific values live in infra/.env, which is not committed.
+// See .env.example. Variables that are already set in the shell win.
+const envFile = path.join(__dirname, '..', '.env');
+if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 
 const app = new cdk.App();
 
@@ -49,17 +57,24 @@ if (customDomain) {
   const shellCert = new CertificateStack(app, 'ShellCert', {
     env: certEnv,
     domainName: zoneName,
+    // www must be on the certificate, or browsers stop at a certificate error before the redirect.
+    subjectAlternativeNames: [`www.${zoneName}`],
     zoneName,
-    crossRegionReferences: true,
   });
   shellCert.addDependency(dns);
 
+  // The shell gets the certificate ARN from the environment instead of through a
+  // cross-region reference. Those references kept the old ARN when the certificate
+  // was replaced. Deploy ShellCert, then set SHELL_CERTIFICATE_ARN to its CertificateArn output.
+  const shellCertificateArn = process.env.SHELL_CERTIFICATE_ARN;
+  if (!shellCertificateArn) {
+    throw new Error('Set SHELL_CERTIFICATE_ARN in infra/.env (see .env.example)');
+  }
   new ShellStack(app, 'ShellSite', {
     env: euEnv,
-    crossRegionReferences: true,
     domainName: zoneName,
     zone: dns.zone,
-    certificate: shellCert.certificate,
+    certificate: acm.Certificate.fromCertificateArn(app, 'ShellCertificate', shellCertificateArn),
   });
 } else {
   new SiteStack(app, 'IntervalTimerSite', { env: euEnv });

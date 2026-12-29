@@ -6,6 +6,8 @@ import { Construct } from 'constructs';
 export interface CertificateStackProps extends cdk.StackProps {
   domainName: string;
   zoneName: string;
+  /** Extra names on the same certificate, for example www.example.com. */
+  subjectAlternativeNames?: string[];
 }
 
 /**
@@ -26,7 +28,10 @@ export class CertificateStack extends cdk.Stack {
 
     this.certificate = new acm.Certificate(this, 'Certificate', {
       domainName: props.domainName,
+      subjectAlternativeNames: props.subjectAlternativeNames,
       validation: acm.CertificateValidation.fromDns(zone),
     });
+
+    new cdk.CfnOutput(this, 'CertificateArn', { value: this.certificate.certificateArn });
   }
 }

@@ -3,3 +3,6 @@ cdk.out
 dist
 .DS_Store
 cdk.context.json
+.env
+.env.*
+!.env.example

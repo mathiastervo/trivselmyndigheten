@@ -33,15 +33,35 @@ export class ShellStack extends cdk.Stack {
       autoDeleteObjects: true,
     });
 
-    // Paths without a file extension (such as /timer) get index.html, so that
-    // direct links work. Paths with an extension are left alone, so a missing
-    // file is an error from the origin (403), never index.html. No custom
-    // error responses are configured for the same reason.
+    const wwwName = `www.${props.domainName}`;
+
+    // 1. www redirects to the top domain (301), keeping path and query string.
+    // 2. Paths without a file extension (such as /timer) get index.html, so that
+    //    direct links work. Paths with an extension are left alone, so a missing
+    //    file is an error from the origin (403), never index.html. No custom
+    //    error responses are configured for the same reason.
     const rewrite = new cloudfront.Function(this, 'RewriteToIndex', {
-      comment: 'Serve /index.html for paths without a file extension',
+      comment: 'Redirect www to the top domain, and serve /index.html for paths without a file extension',
       runtime: cloudfront.FunctionRuntime.JS_2_0,
       code: cloudfront.FunctionCode.fromInline(`function handler(event) {
   var request = event.request;
+  var host = request.headers.host ? request.headers.host.value.toLowerCase() : '';
+  if (host === '${wwwName}') {
+    var parts = [];
+    for (var key in request.querystring) {
+      var q = request.querystring[key];
+      var values = q.multiValue ? q.multiValue : [q];
+      for (var i = 0; i < values.length; i++) {
+        parts.push(values[i].value === '' ? key : key + '=' + values[i].value);
+      }
+    }
+    var query = parts.length ? '?' + parts.join('&') : '';
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: { location: { value: 'https://${props.domainName}' + request.uri + query } }
+    };
+  }
   var last = request.uri.substring(request.uri.lastIndexOf('/') + 1);
   if (last.indexOf('.') === -1) {
     request.uri = '/index.html';
@@ -52,7 +72,7 @@ export class ShellStack extends cdk.Stack {
 
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
       defaultRootObject: 'index.html',
-      domainNames: [props.domainName],
+      domainNames: [props.domainName, wwwName],
       certificate: props.certificate,
       minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
@@ -69,6 +89,8 @@ export class ShellStack extends cdk.Stack {
     const target = route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution));
     new route53.ARecord(this, 'AliasA', { zone: props.zone, target });
     new route53.AaaaRecord(this, 'AliasAAAA', { zone: props.zone, target });
+    new route53.ARecord(this, 'WwwAliasA', { zone: props.zone, recordName: wwwName, target });
+    new route53.AaaaRecord(this, 'WwwAliasAAAA', { zone: props.zone, recordName: wwwName, target });
 
     const publicDir = path.join(__dirname, '..', '..', 'shell', 'public');
 
