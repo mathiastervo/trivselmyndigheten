@@ -28,6 +28,9 @@ if (domainName !== zoneName && !domainName.endsWith(`.${zoneName}`)) {
   throw new Error(`domainName "${domainName}" must be equal to or inside zoneName "${zoneName}"`);
 }
 
+// Only a public folder of an app is ever deployed.
+const publicDir = (...parts: string[]) => path.join(__dirname, '..', '..', ...parts, 'public');
+
 const account = process.env.CDK_DEFAULT_ACCOUNT;
 const euEnv = { account, region: 'eu-north-1' };
 // CloudFront requires its ACM certificate in us-east-1.
@@ -47,6 +50,7 @@ if (customDomain) {
   new SiteStack(app, 'IntervalTimerSite', {
     env: euEnv,
     crossRegionReferences: true,
+    sourceDir: publicDir('apps', 'interval-timer'),
     customDomain: { domainName, zone: dns.zone, certificate: cert.certificate },
     // The shell on the top domain loads the timer's manifest and script.
     corsOrigins: [`https://${zoneName}`],
@@ -76,6 +80,35 @@ if (customDomain) {
     zone: dns.zone,
     certificate: acm.Certificate.fromCertificateArn(app, 'ShellCertificate', shellCertificateArn),
   });
+
+  // "Aziz, ljus!" has its own site, like the timer. Its certificate ARN is passed
+  // the same way as the shell's. Until AZIZ_CERTIFICATE_ARN is set, only AzizCert
+  // is part of the app, so that the certificate can be created first.
+  const azizDomain = `aziz.${zoneName}`;
+  const azizCert = new CertificateStack(app, 'AzizCert', {
+    env: certEnv,
+    domainName: azizDomain,
+    zoneName,
+  });
+  azizCert.addDependency(dns);
+
+  const azizCertificateArn = process.env.AZIZ_CERTIFICATE_ARN;
+  if (azizCertificateArn) {
+    new SiteStack(app, 'AzizSite', {
+      env: euEnv,
+      sourceDir: publicDir('apps', 'aziz'),
+      customDomain: {
+        domainName: azizDomain,
+        zone: dns.zone,
+        certificate: acm.Certificate.fromCertificateArn(app, 'AzizCertificate', azizCertificateArn),
+      },
+      // The shell loads the manifest and script from here.
+      corsOrigins: [`https://${zoneName}`],
+    });
+  }
 } else {
-  new SiteStack(app, 'IntervalTimerSite', { env: euEnv });
+  new SiteStack(app, 'IntervalTimerSite', {
+    env: euEnv,
+    sourceDir: publicDir('apps', 'interval-timer'),
+  });
 }

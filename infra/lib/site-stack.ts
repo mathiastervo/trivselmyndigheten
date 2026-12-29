@@ -16,6 +16,8 @@ export interface CustomDomain {
 }
 
 export interface SiteStackProps extends cdk.StackProps {
+  /** The folder to deploy, for example apps/interval-timer/public. It may have a fonts/ subfolder. */
+  sourceDir: string;
   /** When omitted, the site is served on the default cloudfront.net domain. */
   customDomain?: CustomDomain;
   /** Origins allowed to read the files cross-origin (the shell loads the timer's manifest and script). */
@@ -80,8 +82,8 @@ export class SiteStack extends cdk.Stack {
       });
     }
 
-    // Only the public folder is deployed. It has a fonts/ subfolder.
-    const siteDir = path.join(__dirname, '..', '..', 'apps', 'interval-timer', 'public');
+    // Only a public folder is deployed. It has a fonts/ subfolder.
+    const siteDir = props.sourceDir;
 
     // Fonts get their own deployment so they can be served as font/woff2.
     const fonts = new s3deploy.BucketDeployment(this, 'DeployFonts', {

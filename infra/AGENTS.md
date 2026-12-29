@@ -10,17 +10,9 @@ Kiro manages this folder. Claude Code works on `../shell` and `../apps`, and lea
 - The repo is public. Never commit AWS account IDs or `cdk.context.json`, which is in `.gitignore`. CDK recreates it when needed.
 
 ## Open tasks
-### Give the tally counter "Aziz, ljus!" its own site
-The app is ready in `../apps/aziz/public`. Set it up like the timer, at `aziz.trivselmyndigheten.se`.
+None from Claude Code.
 
-- Its own certificate in us-east-1, and its own bucket and CloudFront distribution.
-- Deploy `apps/aziz/public`. `lib/site-stack.ts` has the path to `apps/interval-timer/public` hardcoded, so it needs to become a setting.
-- Allow CORS from `https://trivselmyndigheten.se`, because the shell loads the manifest and script from there.
-- Do not change the timer's hostname or stacks.
-
-Done when `https://aziz.trivselmyndigheten.se/` shows the app, and `manifest.json` and `aziz.js` answer with the CORS header for the shell's origin.
-
-Then tell the owner. Claude Code will point `shell/public/apps.json` to the new address and remove the temporary copy in `shell/public/apps/aziz`. After that, `ShellSite` needs one more deploy.
+Waiting on Claude Code: `https://aziz.trivselmyndigheten.se/` is live. When `shell/public/apps.json` points to it and the temporary copy in `shell/public/apps/aziz` is gone, `ShellSite` needs one more deploy (show the owner `cdk diff` first).
 
 ## Planned by Kiro (not started)
 - Rename `IntervalTimerDns` to a name that fits a zone shared by the shell and the timer. A CloudFormation stack cannot be renamed, and a new stack would get a new hosted zone with new nameservers. Keep the zone by marking it `RETAIN`, deleting the old stack and using `cdk import` in the new one. Needs its own `cdk diff` and a yes.
@@ -35,3 +27,8 @@ Then tell the owner. Claude Code will point `shell/public/apps.json` to the new 
 | `IntervalTimerSite` | eu-north-1 | The timer, deploys `apps/interval-timer/public`. CORS for `https://trivselmyndigheten.se` |
 | `ShellCert` | us-east-1 | Certificate for `trivselmyndigheten.se` |
 | `ShellSite` | eu-north-1 | The shell, deploys `shell/public`. Paths without a file extension return `index.html` |
+| `AzizCert` | us-east-1 | Certificate for `aziz.trivselmyndigheten.se` |
+| `AzizSite` | eu-north-1 | "Aziz, ljus!", deploys `apps/aziz/public`. CORS for `https://trivselmyndigheten.se` |
+
+## Certificate ARNs
+`ShellSite` and `AzizSite` get their certificate ARN from `infra/.env` (`SHELL_CERTIFICATE_ARN`, `AZIZ_CERTIFICATE_ARN`), which is not committed. See `.env.example`. The value is the `CertificateArn` output of `ShellCert` or `AzizCert`. If a certificate is ever replaced, update `.env` and deploy the site stack, then check that the old certificate is gone. `IntervalTimerSite` still gets its certificate through a cross-region reference, which does not follow a replaced certificate.
